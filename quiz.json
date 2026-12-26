@@ -1,0 +1,182 @@
+[
+  {
+    "id": "lim-1",
+    "topic": "Limits",
+    "difficulty": "Easy",
+    "prompt": "Evaluate the following limit:",
+    "expression": "lim_{x → 2} (3x^2 − 4x + 1)",
+    "options": [
+      "3",
+      "5",
+      "7",
+      "9"
+    ],
+    "correctIndex": 1,
+    "explanation": "Since 3x² − 4x + 1 is a polynomial, it is continuous everywhere. Substitute x = 2 directly: 3(2)² − 4(2) + 1 = 12 − 8 + 1 = 5."
+  },
+  {
+    "id": "lim-2",
+    "topic": "Limits",
+    "difficulty": "Medium",
+    "prompt": "Evaluate the following limit:",
+    "expression": "lim_{x → 3} frac{x^2 − 9}{x − 3}",
+    "options": [
+      "0",
+      "3",
+      "Does not exist",
+      "6"
+    ],
+    "correctIndex": 3,
+    "explanation": "Factor the numerator as a difference of squares: (x − 3)(x + 3) / (x − 3). For x ≠ 3, cancel (x − 3) to get x + 3. Substituting x = 3 yields 3 + 3 = 6."
+  },
+  {
+    "id": "lim-3",
+    "topic": "Limits",
+    "difficulty": "Medium",
+    "prompt": "Evaluate the following trigonometric limit:",
+    "expression": "lim_{x → 0} frac{sin(5x)}{x}",
+    "options": [
+      "5",
+      "1",
+      "0",
+      "frac{1}{5}"
+    ],
+    "correctIndex": 0,
+    "explanation": "Rewrite the expression as 5 · sin(5x) / (5x). Using the standard limit lim_{u → 0} sin(u)/u = 1 with u = 5x, the limit equals 5 · 1 = 5."
+  },
+  {
+    "id": "der-1",
+    "topic": "Derivatives",
+    "difficulty": "Easy",
+    "prompt": "Find the derivative f′(x) of the function:",
+    "expression": "f(x) = 4x^3 − 7x + 2",
+    "options": [
+      "4x^2 − 7",
+      "12x^3 − 7",
+      "12x^2 − 7",
+      "12x^2 − 7x"
+    ],
+    "correctIndex": 2,
+    "explanation": "Apply the power rule term by term: d/dx(4x³) = 12x², d/dx(−7x) = −7, and d/dx(2) = 0. Combining gives f′(x) = 12x² − 7."
+  },
+  {
+    "id": "der-2",
+    "topic": "Derivatives",
+    "difficulty": "Medium",
+    "prompt": "Using the chain rule, find the derivative:",
+    "expression": "frac{d}{dx} [ sin(3x^2) ]",
+    "options": [
+      "cos(3x^2)",
+      "6x cos(3x^2)",
+      "−6x cos(3x^2)",
+      "3x cos(3x^2)"
+    ],
+    "correctIndex": 1,
+    "explanation": "Let u = 3x². The derivative of sin(u) is cos(u) · du/dx. Since du/dx = 6x, the result is 6x cos(3x²)."
+  },
+  {
+    "id": "der-3",
+    "topic": "Derivatives",
+    "difficulty": "Medium",
+    "prompt": "Find the derivative g′(x) of the product:",
+    "expression": "g(x) = x^2 e^x",
+    "options": [
+      "(x^2 + 2x)e^x",
+      "2x e^x",
+      "(x^2 + 2)e^x",
+      "x^2 e^x + 2"
+    ],
+    "correctIndex": 0,
+    "explanation": "Use the product rule (uv)′ = u′v + uv′ with u = x² and v = eˣ: g′(x) = 2x · eˣ + x² · eˣ = (x² + 2x)eˣ."
+  },
+  {
+    "id": "der-4",
+    "topic": "Derivatives",
+    "difficulty": "Hard",
+    "prompt": "Find the derivative h′(x) of the function:",
+    "expression": "h(x) = ln(x^2 + 1)",
+    "options": [
+      "frac{1}{x^2 + 1}",
+      "2x ln(x^2 + 1)",
+      "frac{x}{x^2 + 1}",
+      "frac{2x}{x^2 + 1}"
+    ],
+    "correctIndex": 3,
+    "explanation": "By the chain rule, d/dx[ln(u)] = u′ / u. With u = x² + 1 and u′ = 2x, we get h′(x) = 2x / (x² + 1)."
+  },
+  {
+    "id": "int-1",
+    "topic": "Integrals",
+    "difficulty": "Easy",
+    "prompt": "Evaluate the indefinite integral:",
+    "expression": "int (6x^2 + 2x) dx",
+    "options": [
+      "12x + 2 + C",
+      "2x^3 + x^2 + C",
+      "3x^3 + x^2 + C",
+      "2x^3 + 2x^2 + C"
+    ],
+    "correctIndex": 1,
+    "explanation": "Apply the reverse power rule: ∫ 6x² dx = (6/3)x³ = 2x³ and ∫ 2x dx = (2/2)x² = x². Adding the constant of integration gives 2x³ + x² + C."
+  },
+  {
+    "id": "int-2",
+    "topic": "Integrals",
+    "difficulty": "Medium",
+    "prompt": "Evaluate the definite integral:",
+    "expression": "int_{0}^{2} 3x^2 dx",
+    "options": [
+      "4",
+      "6",
+      "8",
+      "12"
+    ],
+    "correctIndex": 2,
+    "explanation": "An antiderivative of 3x² is x³. By the Fundamental Theorem of Calculus, evaluate [x³] from 0 to 2: 2³ − 0³ = 8 − 0 = 8."
+  },
+  {
+    "id": "int-3",
+    "topic": "Integrals",
+    "difficulty": "Hard",
+    "prompt": "Evaluate the definite integral:",
+    "expression": "int_{0}^{π} sin(x) dx",
+    "options": [
+      "2",
+      "0",
+      "1",
+      "−2"
+    ],
+    "correctIndex": 0,
+    "explanation": "An antiderivative of sin(x) is −cos(x). Evaluating from 0 to π gives −cos(π) − (−cos(0)) = −(−1) + 1 = 2."
+  },
+  {
+    "id": "app-1",
+    "topic": "Applications",
+    "difficulty": "Medium",
+    "prompt": "Find the slope of the tangent line to the curve at x = 2:",
+    "expression": "y = x^3 − 3x",
+    "options": [
+      "2",
+      "6",
+      "12",
+      "9"
+    ],
+    "correctIndex": 3,
+    "explanation": "Differentiate to find the slope function: y′ = 3x² − 3. At x = 2, the slope is 3(2)² − 3 = 12 − 3 = 9."
+  },
+  {
+    "id": "app-2",
+    "topic": "Applications",
+    "difficulty": "Hard",
+    "prompt": "At what value of x does the function attain its global minimum?",
+    "expression": "f(x) = x^2 − 6x + 11",
+    "options": [
+      "x = −3",
+      "x = 2",
+      "x = 3",
+      "x = 6"
+    ],
+    "correctIndex": 2,
+    "explanation": "Set the first derivative to zero: f′(x) = 2x − 6 = 0, so x = 3. Since f″(x) = 2 > 0 everywhere, the curve is concave up and x = 3 is the global minimum."
+  }
+]

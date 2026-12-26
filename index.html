@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculus Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="site-header">
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true">∫</span>
+                <div>
+                    <h1 class="site-title">Calculus Quiz</h1>
+                    <p class="site-subtitle">Limits, derivatives, integrals, and applications</p>
+                </div>
+            </div>
+            <div class="score-pill" aria-live="polite">
+                <span class="score-label">Score</span>
+                <span class="score-value" id="score-display">0 / 0</span>
+            </div>
+        </header>
+
+        <nav class="source-bar" aria-label="Question source">
+            <div class="source-switch" role="tablist" aria-label="Choose question source">
+                <button type="button" class="source-btn active" id="source-local-btn" role="tab" aria-selected="true">
+                    Calculus (Local)
+                </button>
+                <button type="button" class="source-btn" id="source-api-btn" role="tab" aria-selected="false">
+                    Live Math API
+                </button>
+            </div>
+            <div class="source-actions">
+                <span class="source-note" id="source-note" hidden>Powered by Open Trivia DB</span>
+                <button type="button" class="btn btn-ghost btn-sm" id="refresh-api-btn" hidden>New Questions</button>
+            </div>
+        </nav>
+
+        <nav class="topic-bar" aria-label="Filter questions by topic">
+            <div class="topic-pills" id="topic-pills"></div>
+            <button type="button" class="text-btn" id="finish-btn" hidden>Finish &amp; Review</button>
+        </nav>
+
+        <section class="card status-card" id="status-card" aria-live="polite" hidden>
+            <div class="status-spinner" id="status-spinner" aria-hidden="true"></div>
+            <p class="status-message" id="status-message">Loading questions from Open Trivia DB…</p>
+            <div class="status-actions" id="status-actions" hidden>
+                <button type="button" class="btn btn-primary" id="retry-api-btn">Try Again</button>
+                <button type="button" class="btn btn-secondary" id="fallback-local-btn">Use Local Calculus Quiz</button>
+            </div>
+        </section>
+
+        <main id="quiz-view" class="quiz-view">
+            <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+
+            <div class="question-meta">
+                <span class="question-counter" id="question-counter">Question 1 of 12</span>
+                <div class="badges">
+                    <span class="badge badge-topic" id="topic-badge">Limits</span>
+                    <span class="badge badge-difficulty" id="difficulty-badge">Easy</span>
+                </div>
+            </div>
+
+            <section class="card question-card" aria-labelledby="question-prompt">
+                <p class="question-prompt" id="question-prompt">Loading question…</p>
+                <div class="math-display" id="question-expression" hidden></div>
+
+                <fieldset class="options-group">
+                    <legend class="sr-only">Choose one answer</legend>
+                    <div class="options-list" id="options-list"></div>
+                </fieldset>
+
+                <div class="feedback-panel" id="feedback-panel" role="status" aria-live="polite" hidden>
+                    <div class="feedback-heading" id="feedback-heading"></div>
+                    <p class="feedback-explanation" id="feedback-explanation"></p>
+                </div>
+
+                <div class="card-actions">
+                    <button type="button" class="btn btn-primary" id="submit-btn" disabled>Submit Answer</button>
+                    <button type="button" class="btn btn-secondary" id="next-btn" hidden>Next Question</button>
+                    <span class="hint-text" id="selection-hint">Select an option, then submit</span>
+                </div>
+            </section>
+
+            <footer class="quiz-footer">
+                <button type="button" class="btn btn-ghost" id="prev-btn">Previous</button>
+                <div class="question-dots" id="question-dots" role="tablist" aria-label="Jump to question"></div>
+                <button type="button" class="btn btn-ghost" id="skip-btn">Skip</button>
+            </footer>
+
+            <p class="keyboard-tip">
+                Shortcuts: <kbd>A</kbd>–<kbd>D</kbd> or <kbd>1</kbd>–<kbd>4</kbd> to choose, <kbd>Enter</kbd> to submit or continue.
+            </p>
+        </main>
+
+        <section id="results-view" class="results-view" hidden>
+            <div class="card results-card">
+                <p class="results-eyebrow">Quiz Summary</p>
+                <div class="results-hero">
+                    <div class="results-score-ring" id="results-ring">
+                        <span class="results-percent" id="results-percent">0%</span>
+                    </div>
+                    <div class="results-summary-text">
+                        <h2 id="results-title">Nice work!</h2>
+                        <p id="results-subtitle">You answered 0 of 0 questions correctly.</p>
+                    </div>
+                </div>
+
+                <div class="breakdown-section">
+                    <h3 class="section-heading">By Topic</h3>
+                    <div class="breakdown-list" id="topic-breakdown"></div>
+                </div>
+
+                <div class="results-actions">
+                    <button type="button" class="btn btn-primary" id="restart-btn">Restart Quiz</button>
+                    <button type="button" class="btn btn-secondary" id="retry-missed-btn" hidden>Retry Missed</button>
+                    <button type="button" class="btn btn-ghost" id="back-to-quiz-btn">Back to Questions</button>
+                </div>
+            </div>
+
+            <div class="review-section">
+                <h3 class="section-heading">Answer Review</h3>
+                <div class="review-list" id="review-list"></div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
